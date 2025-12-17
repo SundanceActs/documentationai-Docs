@@ -1,0 +1,136 @@
+---
+title: Quickstart Guide
+description: Step-by-step instructions to set up your first documentation space and start creating content.
+---
+
+## Overview
+
+Get started with Intersectional Acts Documentation in minutes. Follow these steps to create your first documentation space, add pages, and configure basics. You will build a fully functional docs site ready for your project.
+
+<Callout kind="tip">
+  Use your brand color `#7b7b7b` in custom themes for a consistent look.
+</Callout>
+
+## Create a New Documentation Space
+
+Follow these steps to set up your space.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit the Intersectional Acts dashboard and create an account. Verify your email to unlock full features.
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click **New Space** in the sidebar. Enter a name like `my-project-docs` and select **MDX** as the format.
+  </Step>
+  <Step title="Initialize" icon="settings">
+    Choose a starter template. The default includes frontmatter and sample pages.
+  </Step>
+</Steps>
+
+## Add Your First Page
+
+Create content using MDX syntax.
+
+<Steps>
+  <Step title="New Page" icon="file-plus">
+    In your space, select **New Page**. Name it `quickstart.mdx`.
+  </Step>
+  <Step title="Add Frontmatter" icon="code">
+    Start every page with YAML frontmatter. Copy this example:
+
+    <CodeGroup tabs="MDX">
+      ```mdx
+      ---
+      title: Quickstart Guide
+      description: Step-by-step setup instructions.
+      ---
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Publish" icon="upload">
+    Save and publish. Your page appears in the navigation automatically.
+  </Step>
+</Steps>
+
+## Navigate and Edit Content
+
+Access editing tools across platforms.
+
+<Tabs>
+  <Tab title="Web Editor" icon="globe">
+    Use the built-in editor for real-time previews. Drag-and-drop components like `<Callout>` and `<Steps>`.
+
+    <Image
+      src="https://via.placeholder.com/800x400/7b7b7b/ffffff?text=Web+Editor"
+      alt="Web editor interface showing MDX preview"
+      width="800"
+      height="400"
+    />
+  </Tab>
+  <Tab title="GitHub" icon="github">
+    Connect your repo for version control. Push changes via Git.
+
+    ```bash
+    git clone https://github.com/your-username/intersectional-acts-docs.git
+    git add quickstart.mdx
+    git commit -m "Add quickstart page"
+    git push origin main
+    ```
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+    Install the CLI for local development.
+
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm install -g @intersectional-acts/cli
+      ```
+      ```bash
+      yarn global add @intersectional-acts/cli
+      ```
+    </CodeGroup>
+
+    Run `ia-docs dev` to start a local server.
+  </Tab>
+</Tabs>
+
+## Initial Configuration Tips
+
+Customize your space for better usability.
+
+<Columns cols={2}>
+  <Card title="Theme Setup" icon="palette" href="/docs/themes">
+    Set your brand color in `theme.config.js`:
+
+    ```javascript
+    export default {
+      color: '#7b7b7b',
+      logo: '/logo.svg'
+    }
+    ```
+  </Card>
+  <Card title="Navigation" icon="menu" href="/docs/navigation">
+    Edit `nav.config.js` to organize pages hierarchically.
+  </Card>
+  <Card title="Search" icon="search" href="/docs/search">
+    Enable full-text search with Algolia integration.
+  </Card>
+  <Card title="Analytics" icon="bar-chart-3" href="/docs/analytics">
+    Add Google Analytics or Plausible for tracking.
+  </Card>
+</Columns>
+
+<Expandable title="Advanced: Custom Components" default-open="false">
+  Register custom MDX components in `mdx.config.js`:
+
+  ```javascript
+  const customComponents = {
+    Callout: CustomCallout
+  };
+  ```
+
+  This extends your docs with reusable UI elements.
+</Expandable>
+
+<Callout kind="success">
+  Congratulations! Your documentation space is live. Explore more features in the sidebar.
+</Callout>

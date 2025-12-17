@@ -1,0 +1,124 @@
+---
+title: Organizing Your Documentation
+description: Best practices for structuring and maintaining organized project documentation within the platform.
+---
+
+## Overview
+
+Organize your Intersectional Acts documentation effectively to improve navigation, collaboration, and maintainability. Follow these best practices for folder and page hierarchies, version control, collaboration features, and search optimization. Structure your content hierarchically to reflect your project's architecture.
+
+<Columns cols={3}>
+  <Card title="Folder Hierarchies" icon="folder" href="#">
+    Create nested folders for logical grouping.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#">
+    Integrate Git for change tracking.
+  </Card>
+  <Card title="Collaboration Tools" icon="users" href="#">
+    Enable team editing and reviews.
+  </Card>
+</Columns>
+
+## Folder and Page Hierarchies
+
+Build a clear hierarchy using folders for top-level categories and pages for detailed content. Start with broad sections like `guides/`, `api/`, and `reference/`.
+
+<Steps>
+  <Step title="Create Root Folders" icon="folder-plus">
+    Set up your main categories:
+
+    ```
+    docs/
+    ├── guides/
+    ├── api/
+    └── reference/
+    ```
+  </Step>
+  <Step title="Nest Subfolders" icon="folder">
+    Add subfolders for deeper organization:
+
+    ```
+    guides/
+    ├── quickstart/
+    ├── advanced/
+    └── troubleshooting/
+    ```
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Create MDX pages at the leaf level, like `quickstart/installation.mdx`.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[docs/] --> B[guides/]
+    A --> C[api/]
+    A --> D[reference/]
+    B --> E[quickstart/]
+    B --> F[advanced/]
+    E --> G[installation.mdx]
+    E --> H[setup.mdx]
+```
+
+## Version Control for Docs
+
+Integrate Git to track changes, revert mistakes, and collaborate on documentation. Treat your docs as code.
+
+<CodeGroup tabs="Git Bash,CLI">
+  ```bash
+  # Initialize repo
+  git init
+
+  # Add all docs
+  git add docs/
+
+  # Commit changes
+  git commit -m "Initial docs structure"
+  ```
+  ```bash
+  git remote add origin https://github.com/your-org/project-docs.git
+  git branch -M main
+  git push -u origin main
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Commit documentation changes with descriptive messages, like `docs(guide): add installation steps`.
+</Callout>
+
+## Collaboration Features
+
+Leverage built-in tools for team workflows. Assign roles, review changes, and merge updates seamlessly.
+
+<Tabs>
+  <Tab title="Editor Role" icon="edit-3">
+    Edit pages directly. Use inline comments for feedback.
+
+    <Expandable title="Advanced Permissions" default-open="false">
+      Grant read/write access per folder.
+    </Expandable>
+  </Tab>
+  <Tab title="Reviewer Role" icon="eye">
+    Preview changes before publishing. Approve via pull requests.
+  </Tab>
+  <Tab title="Admin Role" icon="shield">
+    Manage users and set versioning policies.
+  </Tab>
+</Tabs>
+
+## Search and Indexing
+
+Optimize for discoverability with proper metadata and keywords. The platform indexes titles, descriptions, and frontmatter automatically.
+
+| Feature          | Benefit                          | Best Practice                  |
+|------------------|----------------------------------|--------------------------------|
+| Frontmatter Tags | Improves filtering              | Add `tags: ["guide", "api"]`  |
+| Page Descriptions| Enhances search relevance       | Keep under 160 characters     |
+| Headings         | Structures content for snippets | Use H2-H4 hierarchy           |
+| Keywords         | Boosts ranking                  | Include terms users search for|
+
+<Callout kind="alert">
+  Update frontmatter after major changes to trigger re-indexing.
+</Callout>
+
+Follow these practices to keep your documentation scalable and user-friendly. Regularly review your structure as your project evolves.

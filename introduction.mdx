@@ -1,0 +1,108 @@
+---
+title: Welcome to Intersectional Acts Documentation
+description: An overview of Intersectional Acts, a platform for organizing and managing project documentation spaces.
+---
+
+## Overview
+
+Intersectional Acts provides a centralized platform where you create, organize, and manage documentation spaces for your projects. You build structured knowledge bases with MDX-powered pages, version control integration, and collaborative editing features. This space serves as your default hub to streamline documentation workflows.
+
+## Key Benefits
+
+You gain several advantages from using Intersectional Acts for documentation management.
+
+<Columns cols={3}>
+  <Card title="Centralized Organization" icon="book-open" href="/docs/organization">
+    Group all project docs in one searchable space with hierarchical navigation.
+  </Card>
+  <Card title="Collaborative Editing" icon="users" href="/docs/collaboration">
+    Enable team members to contribute via real-time edits and version history.
+  </Card>
+  <Card title="Customizable Themes" icon="palette" href="/docs/customization">
+    Tailor your docs with brand colors like `#7b7b7b` and custom layouts.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start small by creating your first doc space, then scale to multiple projects.
+</Callout>
+
+## Getting Oriented
+
+Follow these steps to familiarize yourself with the platform.
+
+<Steps>
+  <Step title="Create a Doc Space" icon="plus">
+    Navigate to the dashboard and click "New Space". Enter a name like "My Project Docs".
+  </Step>
+  <Step title="Add Your First Page" icon="file-plus">
+    Select "New Page" and choose `introduction.mdx`. Use the editor to add content.
+  </Step>
+  <Step title="Publish and Share" icon="share-2">
+    Preview changes, then publish. Copy the shareable link for your team.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Create Space] --> B[Add Pages]
+    B --> C[Customize Theme]
+    C --> D[Publish & Share]
+```
+
+## Platform Customization
+
+Tailor the platform to match your brand using these options.
+
+<Tabs>
+  <Tab title="Theme Colors" icon="palette">
+    Update your primary color in the settings:
+
+    <CodeGroup tabs="JSON,CSS">
+    ```json
+    {
+      "theme": {
+        "primary": "#7b7b7b",
+        "secondary": "#a0a0a0"
+      }
+    }
+    ```
+    ```css
+    :root {
+      --primary-color: #7b7b7b;
+    }
+    ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Navigation" icon="menu">
+    Configure sidebar links:
+
+    ```javascript
+    const navItems = [
+      { title: "Overview", href: "/introduction" },
+      { title: "API", href: "/api" }
+    ];
+    ```
+  </Tab>
+  <Tab title="Advanced" icon="settings">
+    <Expandable title="Custom Components" default-open="false">
+      Integrate your own React components into MDX pages for enhanced interactivity.
+    </Expandable>
+  </Tab>
+</Tabs>
+
+## Brand Guidelines
+
+Adhere to these guidelines for consistent branding.
+
+| Element       | Guideline                          | Example Value    |
+|---------------|------------------------------------|------------------|
+| Primary Color | Use for headers and buttons        | `#7b7b7b`       |
+| Typography    | Sans-serif fonts for readability   | Inter, system-ui |
+| Icons         | Lucide icons in monochrome         | `book-open`     |
+
+<Callout kind="info">
+  Always test customizations in preview mode before publishing to ensure compatibility.
+</Callout>
+
+This setup ensures your documentation remains professional and on-brand while scaling with your projects. Explore the linked sections to dive deeper.

@@ -1,0 +1,173 @@
+---
+title: Changelog
+description: Version history and updates for Intersectional Acts Documentation platform.
+---
+
+## Changelog Overview
+
+Stay updated with the latest releases of Intersectional Acts Documentation. You receive new features, bug fixes, and improvements regularly. Review the recent updates below to see what's changed and how it impacts your workflow.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration editing for documentation pages
+- Introduced customizable themes with brand color support like `#7b7b7b`
+
+## Improvements
+
+- Enhanced search performance by `>50%` for large documentation sites
+- Optimized image loading for faster page renders
+
+## Bug Fixes
+
+- Fixed markdown parsing issues with nested lists
+- Resolved authentication errors during preview mode
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated Mermaid diagram support for flowcharts and sequences
+- Added version pinning for stable documentation builds
+
+## Bug Fixes
+
+- Corrected frontmatter YAML parsing for descriptions with special characters
+- Fixed responsive layout breaks on mobile devices
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core MDX documentation engine with component support
+- Full YAML frontmatter validation and auto-parsing
+- Built-in syntax highlighting for 20+ languages
+
+## Breaking Changes
+
+- Removed legacy H1 heading support; use frontmatter titles only
+
+</Update>
+
+## Upgrading to the Latest Version
+
+Follow these steps to upgrade your Intersectional Acts Documentation site smoothly.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+
+    Create a full backup of your repository.
+
+    ```bash
+    git clone your-repo.git backup-repo
+    ```
+
+  </Step>
+  <Step title="Update Dependencies" icon="package">
+
+    Install the latest version using your package manager.
+
+    <CodeGroup tabs="npm,yarn">
+      ```bash
+      npm install intersectional-acts-docs@latest
+      ```
+      ```bash
+      yarn add intersectional-acts-docs@latest
+      ```
+    </CodeGroup>
+
+  </Step>
+  <Step title="Run Migrations" icon="settings">
+
+    Execute the migration script for your version.
+
+    ```bash
+    npx iad-migrate v1.2.0
+    ```
+
+  </Step>
+  <Step title="Test and Deploy" icon="rocket">
+
+    Preview changes locally, then deploy.
+
+    ```bash
+    npm run preview
+    npm run deploy
+    ```
+
+  </Step>
+</Steps>
+
+<Callout kind="danger">
+
+## Breaking Changes in v1.2.0
+
+You must update all pages to use H2 headings as the first body heading. Raw `{` or `}` characters in prose now require backticks like `{variable}` to prevent parsing errors. Review affected files before deploying.
+
+</Callout>
+
+## Upcoming Roadmap
+
+Explore planned features coming soon. Prioritize based on your needs.
+
+<Columns cols={3}>
+  <Card title="AI Content Assistant" icon="bot" href="/docs/ai-assistant">
+    Generate documentation drafts automatically.
+  </Card>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="/docs/analytics">
+    Track page views and engagement metrics.
+  </Card>
+  <Card title="Multi-Language Support" icon="globe" href="/docs/i18n">
+    Translate docs into multiple languages seamlessly.
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="Web" icon="globe">
+
+    Web deployments now support custom domains out-of-the-box.
+
+    ```javascript
+    // config.json
+    {
+      "domain": "docs.your-site.com",
+      "brandColor": "#7b7b7b"
+    }
+    ```
+
+  </Tab>
+  <Tab title="CLI" icon="terminal">
+
+    Use the new CLI for local development.
+
+    ```bash
+    npx create-iad-site my-docs
+    cd my-docs
+    npm run dev
+    ```
+
+  </Tab>
+</Tabs>
+
+<Expandable title="Detailed Migration Guide" default-open="false">
+
+For complex migrations, update your theme configuration:
+
+```javascript
+// theme.config.js
+module.exports = {
+  colors: {
+    brand: '#7b7b7b'
+  },
+  components: {
+    enabled: ['Callout', 'Steps', 'Update']
+  }
+};
+```
+
+</Expandable>

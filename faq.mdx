@@ -1,0 +1,137 @@
+---
+title: Frequently Asked Questions
+description: Common queries and solutions for using Intersectional Acts Documentation effectively.
+---
+
+## Common Questions
+
+Intersectional Acts Documentation provides a centralized space to organize your project docs. You encounter issues from time to time. This page addresses frequent concerns with actionable solutions.
+
+<Callout kind="info">
+  Check your browser console for errors first. Most problems stem from network issues or outdated caches.
+</Callout>
+
+<ExpandableGroup>
+
+<Expandable title="How do I troubleshoot access issues?" default-open="true">
+
+Access problems often relate to permissions or network restrictions. Follow these steps to resolve them.
+
+<Steps>
+  <Step title="Verify your login" icon="user">
+    Ensure you use the correct credentials. Clear browser cookies if sessions expire frequently.
+  </Step>
+  <Step title="Check permissions" icon="shield">
+    Navigate to your workspace settings. Confirm your role allows read/write access.
+  </Step>
+  <Step title="Test network" icon="globe">
+    Disable VPNs or firewalls temporarily. Try incognito mode to isolate extensions.
+  </Step>
+</Steps>
+
+If issues persist, refresh the page or contact support with your browser details.
+
+</Expandable>
+
+<Expandable title="How do I manage multiple projects?">
+
+You can handle several projects seamlessly in one workspace.
+
+<Tabs>
+  <Tab title="Create New Project" icon="plus">
+    1. Click the project dropdown.
+    2. Select `New Project`.
+    3. Enter name and description.
+  </Tab>
+  <Tab title="Switch Projects" icon="swap">
+    Use the sidebar switcher. Pin favorites for quick access.
+  </Tab>
+  <Tab title="Archive Old Ones" icon="archive">
+    Right-click project > `Archive`. Restore from settings if needed.
+  </Tab>
+</Tabs>
+
+Organize with folders for better navigation.
+
+</Expandable>
+
+<Expandable title="How do I optimize performance?">
+
+Slow loading affects large docs sites. Optimize by following these practices.
+
+<CodeGroup tabs="MDX Config,Build Settings">
+  ```javascript
+  // mdx.config.js - Enable tree-shaking
+  export default {
+    features: {
+      treeShake: true,
+      lazyImages: true
+    }
+  };
+  ```
+  ```json
+  // package.json - Optimize build
+  {
+    "scripts": {
+      "build": "next build --minify"
+    },
+    "dependencies": {
+      "next": "^14.0.0"
+    }
+  }
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Purge unused CSS and compress images. Aim for `<100ms` initial load times.
+</Callout>
+
+Monitor with browser dev tools.
+
+```mermaid
+graph LR
+    A[Large Docs] --> B[Optimize Config]
+    B --> C[Minify Assets]
+    C --> D[Fast Load]
+```
+
+</Expandable>
+
+<Expandable title="Where do I find support and community resources?">
+
+Get help from these channels.
+
+<Columns cols={2}>
+  <Card title="Official Docs" icon="book-open" href="/docs">
+    Comprehensive guides and API references.
+  </Card>
+  <Card title="Discord Community" icon="message-circle" href="https://discord.gg/example" target="_blank">
+    Real-time help from users and devs.
+  </Card>
+  <Card title="GitHub Issues" icon="github" href="https://github.com/intersectional-acts/docs/issues" target="_blank">
+    Report bugs or request features.
+  </Card>
+  <Card title="Email Support" icon="mail" href="mailto:support@example.com">
+    For premium users.
+  </Card>
+</Columns>
+
+Join the forum for peer advice.
+
+</Expandable>
+
+</ExpandableGroup>
+
+## Additional Tips
+
+- Update to the latest version regularly.
+- Backup your docs via export feature.
+- Use version control for collaborative edits.
+
+| Issue | Quick Fix |
+|-------|-----------|
+| Slow search | Index rebuild |
+| Edit conflicts | Pull latest changes |
+| Embed fails | Check CORS settings |
+
+These solutions cover 90% of cases. Reach out via resources above for custom help.

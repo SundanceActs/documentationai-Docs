@@ -1,0 +1,126 @@
+---
+title: Platform Configuration
+description: How to customize your documentation space, including branding, themes, and advanced settings.
+---
+
+## Overview
+
+Customize your Intersectional Acts documentation space to match your brand and workflow. Apply custom colors like `#7b7b7b`, manage user access, export content, and integrate with tools such as GitHub or Slack. Start with the quick links below to jump to key sections.
+
+<Columns cols={3}>
+  <Card title="Branding" icon="palette" href="#applying-brand-colors-and-themes">
+    Set colors and themes.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#user-permissions-and-access-control">
+    Control user access.
+  </Card>
+  <Card title="Export/Import" icon="upload" href="#export-and-import-options">
+    Backup and migrate docs.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Save changes in the admin dashboard after each configuration step.
+</Callout>
+
+## Applying Brand Colors and Themes
+
+Update your site's appearance using the settings panel. Set the primary brand color to `#7b7b7b` for a professional gray tone.
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to **Admin > Site Settings**.
+  </Step>
+  <Step title="Update Colors" icon="palette">
+    Enter your hex code in the **Brand Color** field.
+  </Step>
+  <Step title="Apply Theme" icon="save">
+    Select a theme preset and click **Save**.
+  </Step>
+</Steps>
+
+Configure advanced themes via `config.json`:
+
+<CodeGroup tabs="JSON,YAML">
+```json
+{
+  "theme": {
+    "primaryColor": "#7b7b7b",
+    "fontFamily": "Inter, sans-serif"
+  }
+}
+```
+
+```yaml
+theme:
+  primaryColor: "#7b7b7b"
+  fontFamily: Inter, sans-serif
+```
+</CodeGroup>
+
+## User Permissions and Access Control
+
+Manage who can edit, view, or administer your docs. Use role-based access control (RBAC).
+
+| Role       | View | Edit | Admin | Description                  |
+|------------|------|------|-------|------------------------------|
+| Viewer     | Yes  | No   | No    | Read-only access.            |
+| Editor     | Yes  | Yes  | No    | Edit pages and assets.       |
+| Admin      | Yes  | Yes  | Yes   | Full control, user management.|
+
+<Tabs>
+  <Tab title="Invite Users" icon="users">
+    Go to **Admin > Users > Invite**. Enter emails and assign roles.
+  </Tab>
+  <Tab title="Set Permissions" icon="shield">
+    For each page, select **Permissions** and choose roles.
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced RBAC Rules" default-open="false">
+  Customize permissions with JSON policies:
+
+````json
+{
+  "rules": [
+    {
+      "path": "/docs/*",
+      "roles": ["editor", "admin"]
+    }
+  ]
+}
+````
+
+</Expandable>
+
+## Export and Import Options
+
+Backup your documentation or migrate to another space.
+
+<Steps>
+  <Step title="Export" icon="download">
+    Select **Admin > Export**. Choose format (MDX, ZIP) and download.
+  </Step>
+  <Step title="Import" icon="upload">
+    Use **Admin > Import**. Upload file and map sections.
+  </Step>
+</Steps>
+
+Supported formats: MDX, Markdown, ZIP archives.
+
+## Integration with External Tools
+
+Connect your docs to GitHub for version control or Slack for notifications.
+
+<Columns cols={2}>
+  <Card title="GitHub Sync" icon="github" horizontal>
+    Push/pull changes automatically. Set webhook to `https://docs.intersectionalacts.com/webhook/github`.
+  </Card>
+  <Card title="Slack Alerts" icon="message-circle" horizontal>
+    Notify team on updates. Use `https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK`.
+  </Card>
+</Columns>
+
+<Callout kind="alert">
+  Replace placeholders like `YOUR_API_KEY` with real values from your accounts.
+</Callout>
